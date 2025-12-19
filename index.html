@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Sidang Sempro Hera! 🐱✨</title>
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&family=Pacifico&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'cat-pink': '#FFC1CC', 'cat-peach': '#FFDAB9', 'cat-dark': '#5D4037' },
+                    fontFamily: { 'cute': ['Fredoka', 'sans-serif'], 'body': ['Quicksand', 'sans-serif'], 'pacifico': ['Pacifico', 'cursive'] },
+                    animation: { 'float': 'float 6s ease-in-out infinite', 'wiggle': 'wiggle 1s ease-in-out infinite' },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+                        wiggle: { '0%, 100%': { transform: 'rotate(-3deg)' }, '50%': { transform: 'rotate(3deg)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ICONS & CONFETTI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- GLOBAL & UTILITY --- */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background-color: #FFF0F5;
+        }
+
+        .hidden-view {
+            display: none !important;
+        }
+
+        /* TOMBOL BACK TO MENU (Floating) */
+        .back-to-menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            background: white;
+            border: 2px solid #FFC1CC;
+            color: #FF9EAA;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            font-family: 'Fredoka', sans-serif;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-to-menu-btn:hover {
+            transform: scale(1.05);
+            background: #FFC1CC;
+            color: white;
+        }
+
+        /* --- STYLES KHUSUS VERSI 1 (Scoped ID) --- */
+        #view-v1 {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #FFE4E8;
+            background-image: radial-gradient(#ffffff 15%, transparent 16%), radial-gradient(#ffffff 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            color: #5D4037;
+            position: relative;
+            width: 100%;
+        }
+
+        #view-v1 .modal-content-v1 {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 158, 170, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border: 4px solid #FFC1CC;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #view-v1 .btn-primary-v1 {
+            background: #FFC1CC;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Fredoka', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #FF9EAA;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        #view-v1 .btn-primary-v1:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        #view-v1 .main-content-v1 {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- STYLES KHUSUS VERSI 2 (Scoped ID) --- */
+        #view-v2 {
+            min-height: 100vh;
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bg-pattern-v2 {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.4;
+            background-image: radial-gradient(#ffccd5 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* --- STYLES KHUSUS VERSI 3 (Scoped ID) --- */
+        #view-v3 {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFEFD5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #view-v3 .glass-panel-v3 {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 4px solid #fff;
+            box-shadow: 0 10px 30px rgba(255, 158, 181, 0.3);
+        }
+
+        /* --- ANIMATIONS GENERIC --- */
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            80% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes zoomOut {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUDIO RESOURCES -->
+    <audio id="snd-pop" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"></audio>
+    <audio id="snd-meow"
+        src="data:audio/wav;base64,UklGRi4AAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAACAgEBAQAAAAEBAQEBAQAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ=="></audio>
+
+    <!-- ========================================= -->
+    <!--              MENU UTAMA                   -->
+    <!-- ========================================= -->
+    <div id="view-menu"
+        class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-yellow-50 p-4">
+        <div
+            class="text-center max-w-lg w-full bg-white/80 backdrop-blur-md p-8 rounded-[3rem] shadow-2xl border-4 border-pink-200">
+            <div class="mb-6 relative">
+                <span class="text-6xl animate-bounce inline-block">🎓</span>
+                <span class="text-6xl absolute -right-4 top-0 animate-pulse">🐱</span>
+            </div>
+
+            <h1 class="font-pacifico text-4xl text-pink-500 mb-2">Semangat Hera!</h1>
+            <p class="font-body text-gray-600 mb-8">Pilih versi kartu ucapan semangat buat sidang sempro kamu:</p>
+
+            <div class="space-y-4">
+                <button onclick="switchView('view-v1')"
+                    class="w-full bg-pink-300 hover:bg-pink-400 text-white font-cute text-xl py-4 rounded-2xl shadow-lg transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
+                    <i class="fas fa-star"></i> Versi 1: Classic Cute
+                </button>
+                <button onclick="switchView('view-v2')"
+                    class="w-full bg-rose-300 hover:bg-rose-400 text-white font-cute text-xl py-4 rounded-2xl shadow-lg transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
+                    <i class="fas fa-heart"></i> Versi 2: Modern Glass
+                </button>
+                <button onclick="switchView('view-v3')"
+                    class="w-full bg-yellow-300 hover:bg-yellow-400 text-white font-cute text-xl py-4 rounded-2xl shadow-lg transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
+                    <i class="fas fa-paw"></i> Versi 3: Interactive
+                </button>
+            </div>
+
+            <p class="mt-8 text-xs text-gray-400">Created with 💖 by Gemini</p>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!--               VERSI 1                     -->
+    <!-- ========================================= -->
+    <div id="view-v1" class="hidden-view">
+        <button onclick="goBack()" class="back-to-menu-btn"><i class="fas fa-arrow-left"></i> Menu</button>
+
+        <!-- Background Decorations V1 -->
+        <i class="fas fa-paw absolute top-10 left-5 text-4xl text-pink-300 opacity-60 animate-float"></i>
+        <i class="fas fa-heart absolute bottom-20 right-10 text-4xl text-red-300 opacity-60 animate-float"></i>
+
+        <!-- Modal V1 -->
+        <div id="modal-v1-overlay"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-white/40 backdrop-blur-sm">
+            <div class="modal-content-v1">
+                <h1 class="font-cute text-2xl text-pink-500 mb-4">Miaw~ Tunggu Sebentar 🐾</h1>
+                <p class="mb-4 text-gray-600">Sebelum lanjut... Siap menerima suntikan semangat?</p>
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z5Y2Z5Y2Z5Y2Z5/CjmvTCZf2U3p09Cn0h/giphy.gif"
+                    alt="Cat" class="w-32 mx-auto mb-4 rounded-lg">
+                <button class="btn-primary-v1" onclick="handleV1Modal(true)">OK, AKU SIAP 😼💖</button>
+                <button class="text-pink-400 text-sm font-bold mt-2" onclick="handleV1Modal(false)">Iya deh 😳</button>
+            </div>
+        </div>
+
+        <!-- Main Content V1 -->
+        <div id="content-v1" class="main-content-v1">
+            <h1 class="font-pacifico text-4xl text-pink-600 mb-2">Semangat Sidang Sempro,<br>Hera Herlina!</h1>
+            <p class="text-brown-600 mb-6 font-bold">Kamu sudah sejauh ini, luar biasa! ✨</p>
+            <img src="https://media.giphy.com/media/BzyTuYCmvSORqs1ABM/giphy.gif" alt="Smart Cat"
+                class="w-48 mx-auto mb-6">
+
+            <div class="bg-yellow-50 border-2 border-dashed border-pink-300 p-6 rounded-xl relative mb-6">
+                <span class="absolute -top-5 left-4 text-4xl text-pink-400">❝</span>
+                <p class="text-gray-700 leading-relaxed">
+                    Hai Hera! Hari ini langkah besar menuju toga. Tarik napas, percaya diri. Dosen cuma manusia, kamu
+                    pejuang hebat! Semua materi ada di kepala, tinggal keluarin dengan senyum manis. 😊
+                </p>
+            </div>
+
+            <button onclick="boostSpiritV1()"
+                class="bg-gradient-to-r from-pink-300 to-yellow-200 text-white font-cute py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                <i class="fas fa-cat"></i> Miaw~ Tambah Semangat
+            </button>
+
+            <div id="result-v1"
+                class="mt-6 min-h-[60px] font-bold text-pink-500 opacity-0 transition-opacity duration-500"></div>
+
+            <div class="mt-8 text-sm text-gray-400">
+                Good luck sidang sempro-nya, Hera Herlina.<br>Kucing-kucing mendukungmu! 🐱✨
+            </div>
+        </div>
+        <img src="https://media.giphy.com/media/FVHnrgMHQYC4MkNXnZ/giphy.gif"
+            class="fixed bottom-2 right-2 w-24 opacity-90 z-40" alt="Sleeping">
+    </div>
+
+    <!-- ========================================= -->
+    <!--               VERSI 2                     -->
+    <!-- ========================================= -->
+    <div id="view-v2" class="hidden-view bg-pink-50 text-gray-700">
+        <button onclick="goBack()" class="back-to-menu-btn"><i class="fas fa-arrow-left"></i> Menu</button>
+        <div class="bg-pattern-v2"></div>
+
+        <!-- Floating Icons V2 -->
+        <i class="fas fa-cat absolute top-20 left-10 text-4xl text-pink-200 animate-float z-0"></i>
+        <i class="fas fa-star absolute bottom-40 right-10 text-3xl text-yellow-200 animate-float z-0"></i>
+
+        <!-- Modal V2 -->
+        <div id="modal-v2"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm transition-all duration-500">
+            <div
+                class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border-4 border-pink-200 relative">
+                <div class="mb-4 animate-bounce text-pink-300 text-6xl">🐱</div>
+                <h2 class="text-2xl font-bold text-pink-500 mb-2 font-cute">Miaw~ Tunggu Sebentar 🐾</h2>
+                <p class="text-gray-600 mb-6 text-sm">Siap menerima doa dan kucing gemas?</p>
+                <button onclick="enterV2()"
+                    class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-2xl mb-2 transition shadow-lg">OK,
+                    AKU SIAP 😼💖</button>
+                <button onclick="enterV2()" class="text-pink-400 text-sm underline">Iya deh 😳</button>
+            </div>
+        </div>
+
+        <!-- Main Content V2 -->
+        <div id="content-v2" class="hidden opacity-0 w-full max-w-md px-4 relative z-10">
+            <div class="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center border border-white">
+                <!-- SVG Cat Illustration -->
+                <div class="relative -mt-20 mb-4 inline-block animate-float">
+                    <svg width="140" height="140" viewBox="0 0 100 100" class="drop-shadow-lg">
+                        <circle cx="50" cy="60" r="35" fill="#fff7ed" />
+                        <path d="M25 40 L15 20 L40 35 Z" fill="#fff7ed" />
+                        <path d="M75 40 L85 20 L60 35 Z" fill="#fff7ed" />
+                        <circle cx="40" cy="55" r="3" fill="#333" />
+                        <circle cx="60" cy="55" r="3" fill="#333" />
+                        <path d="M45 62 Q50 67 55 62" fill="none" stroke="#333" stroke-width="2" />
+                        <rect x="25" y="15" width="50" height="10" transform="rotate(-5 50 20)" fill="#374151" />
+                        <rect x="30" y="25" width="40" height="10" transform="rotate(-5 50 20)" fill="#374151" />
+                        <text x="50" y="90" font-size="10" text-anchor="middle" fill="#881337" font-weight="bold">GOOD
+                            LUCK!</text>
+                    </svg>
+                </div>
+
+                <h1 class="text-3xl font-bold text-pink-600 mb-2 font-cute">Semangat Sidang Sempro,<br><span
+                        class="text-yellow-500 text-4xl">Hera Herlina!</span></h1>
+                <div class="flex justify-center gap-4 text-pink-300 mb-6"><i class="fas fa-paw animate-bounce"></i><i
+                        class="fas fa-paw animate-bounce delay-100"></i></div>
+
+                <div
+                    class="bg-white/60 rounded-xl p-4 mb-6 border border-pink-100 min-h-[80px] flex items-center justify-center">
+                    <p id="quote-v2" class="text-gray-700 font-medium">Tarik napas dalam-dalam, hembuskan perlahan...
+                        Kamu sudah siap! 🌟</p>
+                </div>
+
+                <button onclick="updateQuoteV2()"
+                    class="w-full bg-gradient-to-r from-pink-400 to-rose-400 py-4 rounded-2xl text-white font-bold text-lg shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fas fa-cat"></i> Miaw~ Tambah Semangat 🐾
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!--               VERSI 3                     -->
+    <!-- ========================================= -->
+    <div id="view-v3" class="hidden-view">
+        <button onclick="goBack()" class="back-to-menu-btn"><i class="fas fa-arrow-left"></i> Menu</button>
+        <div class="fixed inset-0 bg-pattern-v2 z-0"></div>
+
+        <!-- Modal V3 -->
+        <div id="modal-v3"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md transition-all duration-700">
+            <div
+                class="bg-white rounded-[2rem] p-8 max-w-md w-full relative z-10 text-center shadow-2xl border-4 border-pink-100 transform scale-100 transition-transform">
+                <div
+                    class="w-24 h-24 bg-pink-100 rounded-full mx-auto -mt-20 flex items-center justify-center border-4 border-white shadow-lg text-5xl">
+                    🙀</div>
+                <h2 class="font-cute text-3xl text-gray-700 mt-6 mb-2">Stop! Miaw~ 🐾</h2>
+                <p class="text-gray-600 mb-6">Siap untuk <span class="font-bold text-pink-500">kucing gemas</span> tanpa
+                    batas?</p>
+                <button onclick="handleV3Modal(true)"
+                    class="w-full bg-pink-400 hover:bg-pink-500 text-white font-cute text-xl py-3 rounded-xl shadow-lg mb-2">😼
+                    OK, SIAP!</button>
+                <button onclick="handleV3Modal(false)" class="text-pink-400 font-bold text-sm">Iya deh...</button>
+            </div>
+        </div>
+
+        <!-- Content V3 -->
+        <main id="content-v3"
+            class="relative z-10 container mx-auto px-4 flex flex-col items-center justify-center opacity-0 transition-all duration-1000">
+            <!-- SVG Cat Head V3 -->
+            <div class="relative mb-8 group cursor-pointer animate-float" onclick="playSound('meow')">
+                <div
+                    class="w-40 h-40 bg-white rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,158,181,0.4)] border-8 border-pink-50 relative">
+                    <svg viewBox="0 0 200 200" class="w-28 h-28">
+                        <circle cx="100" cy="110" r="60" fill="#FFD1DC" />
+                        <path d="M50 70 L40 20 L90 50 Z" fill="#FFD1DC" />
+                        <path d="M150 70 L160 20 L110 50 Z" fill="#FFD1DC" />
+                        <circle cx="80" cy="100" r="5" fill="#5D4037">
+                            <animate attributeName="ry" values="5;0.5;5" dur="3s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx="120" cy="100" r="5" fill="#5D4037">
+                            <animate attributeName="ry" values="5;0.5;5" dur="3s" repeatCount="indefinite" />
+                        </circle>
+                        <path d="M95 110 Q100 115 105 110" stroke="#5D4037" stroke-width="2" fill="none" />
+                    </svg>
+                    <div class="absolute -top-4 text-4xl"><i class="fas fa-graduation-cap text-gray-700"></i></div>
+                </div>
+                <div
+                    class="absolute -right-10 top-0 bg-white px-3 py-1 rounded-xl shadow-md rotate-12 animate-pulse text-xs font-bold text-pink-500">
+                    Sempro Time! ✨</div>
+            </div>
+
+            <div class="glass-panel-v3 p-8 rounded-[30px] mb-8 text-center max-w-xl relative">
+                <h1 class="font-cute text-4xl md:text-5xl text-gray-700 mb-4">Semangat Sidang Sempro,<br><span
+                        class="text-pink-500">Hera Herlina!</span></h1>
+                <p class="text-gray-600 mb-4 italic">“Do your best, let God (and the cats) do the rest! 🙏🐱”</p>
+                <div class="bg-yellow-50 border-4 border-yellow-200 p-4 rounded-xl shadow-sm transform rotate-1">
+                    <div id="quote-v3" class="font-cute text-xl text-yellow-800 transition-all duration-300">Klik tombol
+                        di bawah dong... 👉👈</div>
+                </div>
+            </div>
+
+            <button id="btn-v3" onclick="cheerV3()"
+                class="bg-white border-b-8 border-pink-200 text-pink-500 hover:bg-pink-400 hover:text-white hover:border-pink-500 font-cute text-xl py-3 px-8 rounded-full shadow-lg transform active:translate-y-1 active:border-b-0 transition-all flex items-center gap-2">
+                <i class="fas fa-paw"></i> Miaw~ Tambah Semangat 🐾
+            </button>
+        </main>
+    </div>
+
+    <!-- ========================================= -->
+    <!--               JAVASCRIPT                  -->
+    <!-- ========================================= -->
+    <script>
+        // --- SHARED UTILS ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            // Menggunakan elemen audio tag untuk kompatibilitas base64
+            if (type === 'pop') {
+                const audio = document.getElementById('snd-pop');
+                audio.currentTime = 0; audio.play().catch(e => console.log('Audio blocked', e));
+            } else if (type === 'meow') {
+                const audio = document.getElementById('snd-meow');
+                audio.currentTime = 0; audio.play().catch(e => console.log('Audio blocked', e));
+
+                // Fallback synth meow if audio fails
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        const quotes = [
+            "Revisi itu tanda sayang dosen biar skripsinya makin bagus! 😼",
+            "Tenang aja, Hera. Kamu lebih pintar dari slide presentasimu! 🧠✨",
+            "Jangan lupa napas! Dosen nggak gigit, cuma nanya kok. 😸",
+            "Power of Kepepet usually works, tapi Power of Doa works better! 🙏",
+            "Abis sidang, beli seblak atau makanan enak ya! Reward buat diri sendiri 🍜",
+            "Ingat, Sempro cuma satu gerbang. Gerbang wisuda udah kelihatan! 🎓",
+            "Semesta (dan kucing-kucing) mendukungmu hari ini! 🌍🐈",
+            "Proposalmu sudah mantap, dosen penguji pasti terpukau! 😻",
+            "Fokus Hera, Fokus! Semesta mendukungmu! 🌌"
+        ];
+
+        function getRandomQuote() { return quotes[Math.floor(Math.random() * quotes.length)]; }
+
+        // --- NAVIGATION LOGIC ---
+        function switchView(viewId) {
+            // Sembunyikan semua view
+            document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden-view'));
+            // Tampilkan view target
+            document.getElementById(viewId).classList.remove('hidden-view');
+
+            // Reset state spesifik view jika perlu
+            if (viewId === 'view-v1') {
+                document.getElementById('modal-v1-overlay').style.display = 'flex';
+                document.getElementById('modal-v1-overlay').style.opacity = '1';
+                document.getElementById('content-v1').style.display = 'none';
+            } else if (viewId === 'view-v2') {
+                document.getElementById('modal-v2').style.display = 'flex';
+                document.getElementById('content-v2').classList.add('hidden');
+                document.getElementById('content-v2').classList.remove('animate-[fadeInUp_1s_forwards]');
+            } else if (viewId === 'view-v3') {
+                document.getElementById('modal-v3').style.display = 'flex';
+                document.getElementById('content-v3').style.opacity = '0';
+            }
+        }
+
+        function goBack() {
+            // Matikan confetti jika ada yang berjalan (opsional, tapi bagus untuk performance)
+            if (window.confetti) confetti.reset();
+            switchView('view-menu');
+        }
+
+        // --- LOGIC VERSI 1 ---
+        function handleV1Modal(isReady) {
+            playSound('pop');
+            const modal = document.getElementById('modal-v1-overlay');
+            const content = document.getElementById('content-v1');
+
+            if (isReady) {
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#FFC1CC', '#FFDAB9'] });
+            }
+
+            modal.style.transition = 'opacity 0.5s';
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                content.style.display = 'block';
+                content.style.animation = 'popIn 0.8s ease';
+                playSound('meow');
+            }, 500);
+        }
+
+        function boostSpiritV1() {
+            playSound('pop');
+            confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#FFC1CC', '#FF9EAA'] });
+            const resultDiv = document.getElementById('result-v1');
+            resultDiv.style.opacity = 0;
+            setTimeout(() => {
+                resultDiv.innerHTML = `✨ "${getRandomQuote()}" ✨`;
+                resultDiv.style.opacity = 1;
+            }, 200);
+        }
+
+        // --- LOGIC VERSI 2 ---
+        function enterV2() {
+            playSound('meow');
+            const modal = document.getElementById('modal-v2');
+            const content = document.getElementById('content-v2');
+
+            triggerConfettiGeneric();
+
+            modal.style.transform = 'scale(0.8)';
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                content.classList.remove('hidden');
+                content.style.opacity = '1';
+                // Gunakan Tailwind animate utility atau CSS animation manual
+                content.animate([{ opacity: 0, transform: 'translateY(50px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 1000, easing: 'ease-out' });
+            }, 500);
+        }
+
+        function updateQuoteV2() {
+            playSound('meow');
+            confetti({ particleCount: 30, spread: 70, origin: { y: 0.8 }, colors: ['#ff8fa3', '#fff'] });
+            const el = document.getElementById('quote-v2');
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.innerText = getRandomQuote();
+                el.style.opacity = '1';
+                el.style.transition = 'opacity 0.3s';
+            }, 200);
+        }
+
+        // --- LOGIC VERSI 3 ---
+        function handleV3Modal(ready) {
+            const modal = document.getElementById('modal-v3');
+            const content = document.getElementById('content-v3');
+
+            modal.style.opacity = '0';
+            modal.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                content.style.opacity = '1';
+                if (ready) {
+                    playSound('meow');
+                    fireCatConfetti();
+                }
+            }, 500);
+        }
+
+        function cheerV3() {
+            playSound('pop');
+            const btn = document.getElementById('btn-v3');
+            const quote = document.getElementById('quote-v3');
+
+            // Button wiggle effect
+            btn.classList.add('animate-wiggle');
+            setTimeout(() => btn.classList.remove('animate-wiggle'), 1000);
+
+            // Change quote
+            quote.style.opacity = '0';
+            setTimeout(() => {
+                quote.innerText = getRandomQuote();
+                quote.style.opacity = '1';
+            }, 200);
+
+            fireCatConfetti();
+        }
+
+        function fireCatConfetti() {
+            const scalar = 2;
+            const emojiShape = confetti.shapeFromText({ text: '🐱', scalar });
+            const heartShape = confetti.shapeFromText({ text: '💖', scalar });
+
+            confetti({
+                particleCount: 15, scalar: 2, shapes: [emojiShape, heartShape],
+                spread: 100, origin: { y: 0.6 }
+            });
+            confetti({ particleCount: 30, spread: 60, origin: { y: 0.6 }, colors: ['#FFD1DC', '#FFEFD5'] });
+        }
+
+        function triggerConfettiGeneric() {
+            var duration = 2 * 1000;
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff8fa3', '#fbbf24'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff8fa3', '#fbbf24'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        // Initial setup
+        switchView('view-menu');
+    </script>
+</body>
+
+</html>
